@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Portfolio | Sephora N'DRI</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio de Sephora N'DRI, étudiante en Réseau & Sécurité Informatique">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(180deg, #2b1e24, #3a2a33);
+      color: #fff;
+      scroll-behavior: smooth;
+    }
+
+    section {
+      padding: 70px 8%;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 40px;
+      font-weight: 500;
+      color: #f3b6c2;
+      font-size: 2rem;
+    }
+
+    h3 {
+      margin-bottom: 10px;
+      color: #ffd6df;
+    }
+
+    /* HERO */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 100vh;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .hero-text h1 {
+      font-size: 2.8rem;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    .hero-text p {
+      opacity: 0.85;
+      margin-bottom: 25px;
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+
+    .btn {
+      background: #f3b6c2;
+      color: #2b1e24;
+      padding: 12px 28px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      display: inline-block;
+    }
+
+    .btn:hover {
+      background: #ffd6df;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(243, 182, 194, 0.4);
+    }
+
+    .hero-img {
+      background: linear-gradient(135deg, #f3b6c2, #c89acb);
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    .hero-img img {
+      width: 220px;
+      height: 220px;
+      border-radius: 15px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Placeholder pour l'image si elle n'existe pas */
+    .hero-img-placeholder {
+      background: linear-gradient(135deg, #f3b6c2, #c89acb);
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    .placeholder-content {
+      width: 220px;
+      height: 220px;
+      border-radius: 15px;
+      background: rgba(255,255,255,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      color: #2b1e24;
+    }
+
+    /* ABOUT */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.06);
+      padding: 25px;
+      border-radius: 15px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.1);
+      transition: all 0.3s ease;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    .card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      background: rgba(255,255,255,0.1);
+      box-shadow: 0 10px 25px rgba(243, 182, 194, 0.2);
+    }
+
+    .card p {
+      line-height: 1.6;
+      opacity: 0.9;
+    }
+
+    /* SKILLS */
+    .skills {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .skill {
+      background: rgba(255,255,255,0.1);
+      padding: 10px 18px;
+      border-radius: 20px;
+      font-size: 14px;
+      border: 1px solid rgba(255,255,255,0.2);
+      transition: all 0.3s ease;
+    }
+
+    .skill:hover {
+      background: rgba(243, 182, 194, 0.3);
+      transform: scale(1.05);
+    }
+
+    /* PROJECTS */
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+    }
+
+    /* EXPERIENCE */
+    .experience p {
+      text-align: center;
+      opacity: 0.85;
+      max-width: 600px;
+      margin: auto;
+      line-height: 1.8;
+      font-size: 1.05rem;
+    }
+
+    /* CONTACT */
+    .contact-form {
+      max-width: 500px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    input, textarea {
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.2);
+      outline: none;
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      transition: all 0.3s ease;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: rgba(255,255,255,0.6);
+    }
+
+    input:focus,
+    textarea:focus {
+      background: rgba(255,255,255,0.15);
+      border-color: #f3b6c2;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    button {
+      background: #f3b6c2;
+      border: none;
+      padding: 12px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 500;
+      color: #2b1e24;
+      transition: all 0.3s ease;
+      font-size: 1rem;
+    }
+
+    button:hover {
+      background: #ffd6df;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(243, 182, 194, 0.4);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    .form-message {
+      text-align: center;
+      padding: 10px;
+      border-radius: 10px;
+      margin-top: 10px;
+      display: none;
+    }
+
+    .form-message.success {
+      background: rgba(76, 175, 80, 0.2);
+      border: 1px solid rgba(76, 175, 80, 0.5);
+      color: #90EE90;
+    }
+
+    .form-message.error {
+      background: rgba(244, 67, 54, 0.2);
+      border: 1px solid rgba(244, 67, 54, 0.5);
+      color: #ffcdd2;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 13px;
+      opacity: 0.7;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    /* RESPONSIVE */
+    @media(max-width: 768px) {
+      .hero {
+        text-align: center;
+        justify-content: center;
+      }
+
+      .hero-text h1 {
+        font-size: 2.2rem;
+      }
+
+      section {
+        padding: 50px 5%;
+      }
+
+      h2 {
+        font-size: 1.6rem;
+      }
+    }
+
+    /* Animation d'entrée */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-text,
+    .hero-img {
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    .hero-img {
+      animation-delay: 0.2s;
+      opacity: 0;
+      animation-fill-mode: forwards;
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <h2>hey, moi c'est <b>N'DRI AffiaGrâce Sephora</b></h2>
+    <h3>Hack debutante et dev junior</h3>
+    <a href="#projects" class="btn" aria-label="Découvrir mes projets">Découvrir mes projets</a>
+  </div>
+
+ <div class="hero-img">
+    <img src="moi.jpeg" alt="avatar">
+  </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2>À propos de moi</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Qui je suis</h3>
+      <p>Étudiante à l’Université Virtuelle de Côte d’Ivoire en informatique et sciences du numérique, spécialisée en réseau et sécurité informatique, je suis passionnée par les technologies innovantes. Curieuse, atypique et très engagée, j’apprends rapidement et je m’investis pleinement dans tout ce que j’entreprends..</p>
+    </div>
+    <div class="card">
+      <h3>Ce que j'aime</h3>
+      <p> Curieuse et autodidacte, j’aime apprendre à travers des tutoriels sur TikTok et YouTube, notamment dans le domaine de la cybersécurité. Passionnée par les mangas, les animés, la musique, le sport et la lecture, je m’intéresse aussi fortement à la médecine, un domaine qui m’intrigue et m’inspire.</p>
+    </div>
+    <div class="card">
+      <h3>Vision</h3>
+      <p>En tant qu’étudiante en informatique et sciences du numérique, spécialisée en réseau et sécurité informatique, ma vision est de devenir une professionnelle compétente et engagée dans le domaine de la cybersécurité et des technologies innovantes. Je souhaite continuellement renforcer mes compétences en sécurité des systèmes, en développement web et en intelligence artificielle, afin de concevoir des solutions numériques fiables, sécurisées et adaptées aux besoins de la société. Curieuse et passionnée par l’apprentissage, j’aspire à contribuer activement à la protection des données et à l’évolution du numérique, tant au niveau local qu’international..</p>
+    </div>
+  </div>
+  
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <h2>Compétences</h2>
+  <div class="skills">
+    <div class="skill">HTML</div>
+    <div class="skill">CSS</div>
+    <div class="skill">JavaScript</div>
+   
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <h2>Projets</h2>
+  <div class="projects">
+    <div class="card">
+      <h3>Portfolio Personnel</h3>
+      <p>Site web personnel responsive avec HTML, CSS et JS.</p>
+    </div>
+    <div class="card">
+      <h3>Projet apk</h3>
+      <p>Une app pour s'informer sur la santé  .</p>
+    </div>
+    
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="experience">
+  <h2>Expérience</h2>
+  <p>
+    Participation à des projets académiques, auto-formation en développement web et , ainsi qu’à la participation au concours Moov Applications.
+  </p>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2>Me contacter</h2>
+  <form class="contact-form" id="contactForm">
+    <input type="text" name="name" placeholder="Votre nom" required aria-label="Votre nom">
+    <input type="email" name="email" placeholder="Votre email" required aria-label="Votre email">
+    <textarea name="message" placeholder="Votre message" required aria-label="Votre message"></textarea>
+    <button type="submit">Envoyer</button>
+    <div class="form-message" id="formMessage"></div>
+  </form>
+</section>
+
+<footer>
+  © 2026 • Créé par Sephora N'DRI
+</footer>
+
+<script>
+  // Animation au scroll pour les cartes
+  const cards = document.querySelectorAll('.card');
+  
+  const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, observerOptions);
+
+  cards.forEach(card => {
+    observer.observe(card);
+  });
+
+  // Gestion du formulaire de contact
+  const contactForm = document.getElementById('contactForm');
+  const formMessage = document.getElementById('formMessage');
+
+  contactForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // Récupération des données
+    const formData = {
+      name: this.name.value,
+      email: this.email.value,
+      message: this.message.value
+    };
+    
+    //  Utiliser EmailJS
+    // Voir: https://www.emailjs.com/
+    
+    // Pour l'instant, on simule un succès
+    showMessage('Message envoyé avec succès ! Je vous répondrai bientôt.', 'success');
+    this.reset();
+
+    // Pour activer l'envoi réel, décommentez et configurez:
+    
+    fetch('https://formsubmit.co/ajax/votre-email@example.com', {
+      method: 'POST',
+      headers: { 
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify(formData)
+    })
+    .then(response => response.json())
+    .then(data => {
+      showMessage('Message envoyé avec succès !', 'success');
+      this.reset();
+    })
+    .catch(error => {
+      showMessage('Erreur lors de l\'envoi. Réessayez plus tard.', 'error');
+    });
+    
+  });
+
+  function showMessage(message, type) {
+    formMessage.textContent = message;
+    formMessage.className = 'form-message ' + type;
+    formMessage.style.display = 'block';
+    
+    setTimeout(() => {
+      formMessage.style.display = 'none';
+    }, 5000);
+  }
+
+  // Smooth scroll pour les liens d'ancrage
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
